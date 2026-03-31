@@ -1,0 +1,101 @@
+# SmartCart Seed Data — use with VS Code REST Client extension
+# Click "Send Request" above each ### block in order
+
+### 1. Register test users
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"email":"test@smartcart.com","password":"Test@1234","name":"Test User"}
+
+###
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"email":"loadtest@smartcart.com","password":"Test@1234","name":"Load Test User"}
+
+###
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{"email":"admin@smartcart.com","password":"Admin@1234","name":"Admin User"}
+
+### 2. Login and save token (copy token from response)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{"email":"test@smartcart.com","password":"Test@1234"}
+
+### 3. Create products
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"iPhone 15 Pro","category":"electronics","price":89999.0,"stock":50,"rating":4.8,"description":"Latest Apple smartphone with titanium frame"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Samsung Galaxy S24","category":"electronics","price":74999.0,"stock":30,"rating":4.6,"description":"Flagship Android with AI features"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Nike Air Max 270","category":"footwear","price":8999.0,"stock":100,"rating":4.4,"description":"Comfortable running shoes"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Adidas Ultraboost 22","category":"footwear","price":12999.0,"stock":80,"rating":4.5,"description":"High performance running shoes"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Clean Code by Robert Martin","category":"books","price":599.0,"stock":200,"rating":4.9,"description":"Essential software craftsmanship book"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"The Pragmatic Programmer","category":"books","price":799.0,"stock":150,"rating":4.8,"description":"Classic software development guide"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Sony WH-1000XM5 Headphones","category":"electronics","price":24999.0,"stock":40,"rating":4.7,"description":"Best noise cancelling headphones"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Yoga Mat Premium 6mm","category":"fitness","price":1299.0,"stock":200,"rating":4.6,"description":"Non-slip premium yoga mat"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Coffee Maker Deluxe","category":"appliances","price":3499.0,"stock":60,"rating":4.3,"description":"Programmable drip coffee maker"}
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{"name":"Laptop Stand Adjustable","category":"accessories","price":1899.0,"stock":120,"rating":4.5,"description":"Ergonomic aluminium laptop stand"}
+
+### 4. Verify — get all products
+GET http://localhost:8080/api/products
+
+### 5. AI test — cold start recommendation
+POST http://localhost:8000/api/recommendations
+Content-Type: application/json
+
+{"user_id":"seed_verify_user","viewed_product_ids":[],"limit":3}
+
+### 6. Health checks
+GET http://localhost:8080/actuator/health
+
+###
+GET http://localhost:8000/health

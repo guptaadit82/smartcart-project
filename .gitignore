@@ -1,0 +1,48 @@
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Dependency directories
+node_modules/
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Java/Maven
+target/
+*.class
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs and coverage
+*.log
+coverage/
+.coverage
+
+# Test artifacts
+tests/performance/reports/
+tests/ui/cypress/videos/
+tests/ui/cypress/screenshots/
+tests/ui/cypress/reports/
+tests/karate/target/
+apps/backend/target/
+tests/ai-eval/reports/
+pytest-cache-files-*/
+
+# Local git workaround artifacts
+.git_blocked/
+.git_blocked2/
+.git_link_blocked
+
+*.md

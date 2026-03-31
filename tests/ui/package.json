@@ -1,0 +1,14 @@
+{
+  "name": "smartcart-cypress-tests",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "cypress run",
+    "test:open": "cypress open",
+    "test:report": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.17.0",
+    "cypress-mochawesome-reporter": "^4.0.2",
+    "mochawesome-merge": "^4.3.0"
+  }
+}
